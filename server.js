@@ -68,9 +68,40 @@ app.post('/api/register', async (req, res) => {
   }
 });
 
-app.get('/admin/registrations.xlsx', async (req, res) => {
+function requireAdmin(req, res, next) {
   if (!ADMIN_TOKEN || req.get('authorization') !== `Bearer ${ADMIN_TOKEN}`)
-    return res.status(401).send('Unauthorized');
+    return res.status(401).json({ message: 'رمز الإدارة غير صحيح.' });
+  res.set('Cache-Control', 'no-store');
+  next();
+}
+
+app.get('/api/admin/registrations', requireAdmin, async (_req, res) => {
+  try {
+    if (!fs.existsSync(FILE)) return res.json([]);
+    const { sheet } = await getWorkbook();
+    const records = [];
+    sheet.eachRow((row, rowNumber) => {
+      if (rowNumber === 1) return;
+      records.push({
+        registrationId: row.getCell(1).text,
+        createdAt: row.getCell(2).text,
+        riderName: row.getCell(3).text,
+        riderId: row.getCell(4).text,
+        riderPhone: row.getCell(5).text,
+        horseNameAr: row.getCell(6).text,
+        horseNameEn: row.getCell(7).text,
+        ownerName: row.getCell(8).text,
+        ownerPhone: row.getCell(9).text
+      });
+    });
+    res.json(records.reverse());
+  } catch (err) {
+    console.error('Admin read failed:', err);
+    res.status(500).json({ message: 'تعذر قراءة التسجيلات حالياً.' });
+  }
+});
+
+app.get('/admin/registrations.xlsx', requireAdmin, async (_req, res) => {
   if (!fs.existsSync(FILE)) return res.status(404).send('لا توجد تسجيلات بعد.');
   res.download(FILE, 'sabeq-registrations.xlsx');
 });
