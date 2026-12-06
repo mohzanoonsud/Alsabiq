@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b2c">
+  <title>إدارة تسجيلات بطولة السابق</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header><div class="brand">♞</div><h1>إدارة تسجيلات بطولة السابق</h1><p>لوحة خاصة لمراجعة طلبات التسجيل وتنزيل ملف Excel</p></header>
+  <main>
+    <section class="panel login">
+      <h2>دخول الإدارة</h2>
+      <label for="token">رمز الإدارة السري</label>
+      <input id="token" type="password" autocomplete="current-password" placeholder="أدخل ADMIN_TOKEN">
+      <button id="loginBtn" type="button">دخول وعرض التسجيلات</button>
+      <p class="hint">يتم استخدام الرمز لهذه الجلسة فقط ولا يتم حفظه في المتصفح.</p>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+    <section id="dashboard" class="panel" hidden>
+      <div class="toolbar"><div><h2>طلبات التسجيل</h2><p id="count">عدد التسجيلات: 0</p></div><div class="actions"><button id="refreshBtn" class="secondary">تحديث</button><button id="downloadBtn">تنزيل Excel</button><button id="logoutBtn" class="secondary">خروج</button></div></div>
+      <div class="table-wrap"><table><thead><tr>
+        <th>رقم التسجيل</th><th>التاريخ</th><th>اسم الخيال</th><th>رقم البطاقة</th><th>هاتف الخيال</th><th>الجواد بالعربية</th><th>الجواد بالإنجليزية</th><th>المالك</th><th>هاتف المالك</th>
+      </tr></thead><tbody id="rows"><tr><td colspan="9">لا توجد تسجيلات بعد.</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <footer>بيانات المشاركين سرية — يرجى عدم مشاركة ملف التسجيلات مع غير المخولين.</footer>
+</body>
+</html>
