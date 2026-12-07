@@ -52,9 +52,9 @@ app.post('/api/register', async (req, res) => {
       if (!value || value.length > 120) return res.status(400).json({ message: 'يرجى التأكد من استكمال جميع الحقول.' });
       record[key] = value;
     }
-    if (!/^[0-9+\\s()-]{6,25}$/.test(record.riderPhone) || !/^[0-9+\\s()-]{6,25}$/.test(record.ownerPhone))
+    if (!/^[0-9+\s()-]{6,25}$/.test(record.riderPhone) || !/^[0-9+\s()-]{6,25}$/.test(record.ownerPhone))
       return res.status(400).json({ message: 'يرجى إدخال رقم هاتف صحيح.' });
-    if (!/^[0-9٠-٩\\s-]{5,20}$/.test(record.riderId))
+    if (!/^[0-9٠-٩\s-]{5,20}$/.test(record.riderId))
       return res.status(400).json({ message: 'يرجى إدخال رقم بطاقة صحيح.' });
 
     const { workbook, sheet } = await getWorkbook();
