@@ -107,4 +107,4 @@ app.get('/admin/registrations.xlsx', requireAdmin, async (_req, res) => {
 });
 
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
-app.listen(PORT, () => console.log(`Registration site running on port ${PORT}`));
+app.listen(PORT, '0.0.0.0', () => console.log(`Registration site running on port ${PORT}`));
